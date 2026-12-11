@@ -44,6 +44,13 @@ a{color:inherit}
 .mark .logo{width:clamp(110px,14vw,150px)}
 .mark span:last-child{color:#3a3d3c;padding-bottom:2px}
 .snd{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2123222e;background:#FAF7F5d9;color:var(--dark);font:600 15px Metropolis,sans-serif;cursor:pointer}
+.secret{filter:blur(7px);user-select:none;pointer-events:none}
+.revealed .secret{filter:none;user-select:auto;transition:filter 1s}
+.lock{margin:0;font-size:14px;color:var(--mute)}.revealed .lock{display:none}
+.card .acts.after{display:none}.revealed .card .acts.after{display:flex}
+.got{margin:0;font:800 20px/1.3 Metropolis,sans-serif;display:none}.revealed .rv.done .got{display:block}
+.snd.ask{background:#ff5a3c;color:#1c0602;border-color:#ff5a3c;animation:pulse2 1.4s ease-in-out infinite}.snd.ask .eq i{background:#1c0602}
+@keyframes pulse2{50%{transform:scale(1.06)}}
 .eq{display:inline-flex;gap:3px;align-items:flex-end;height:16px}
 .eq i{width:3px;height:30%;background:#ff5a3c;border-radius:2px}
 .playing .eq i{animation:eq .9s ease-in-out infinite alternate}
@@ -150,8 +157,8 @@ a{color:inherit}
         <h1>Integración de fin de año <span>2026</span></h1>
         <div class="meta">
           <div><small>Fecha</small><b>Lun 28.12.26</b></div>
-          <div><small>Ingreso</small><b>1:00 p.m.</b></div>
-          <div><small>Lugar</small><b>Casa Finca Villa Yeli</b></div>
+          <div><small>Ingreso</small><b class="secret" data-k="h">0:00 x.x.</b></div>
+          <div><small>Lugar</small><b class="secret" data-k="l">Xxxx Xxxxx Xxxxx Xxxx</b></div>
         </div>
       </div></div>
       <div class="part stub"><div class="in">
@@ -185,7 +192,7 @@ a{color:inherit}
   <div class="wrap">
     <div>
       <h2 id="cTitle">Falta poco para el último hit del año</h2>
-      <p>Lunes 28 de diciembre de 2026, ingreso a la 1:00 p.m. Un año de producciones merece cerrarse juntos, con buena música y en familia musique.</p>
+      <p>Lunes 28 de diciembre de 2026. Un año de producciones merece cerrarse juntos, con buena música y en familia musique.</p>
     </div>
     <div class="clock" id="clock" aria-live="off">
       <div><b id="cd">--</b><span>días</span></div>
@@ -212,14 +219,16 @@ a{color:inherit}
     <article class="card">
       <p class="k">Cuándo</p>
       <h3>Lunes 28 de diciembre</h3>
-      <p>Hora de ingreso: <span style="white-space:nowrap">1:00 p.m.</span></p>
-      <div class="acts"><a class="btn ghost" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Integraci%C3%B3n%20de%20fin%20de%20a%C3%B1o%20%C2%B7%20Musique%20Producciones&amp;dates=20261228T180000Z/20261229T050000Z&amp;location=Casa%20Finca%20Villa%20Yeli%2C%20entre%20Pontezuela%20y%20Bayunca%2C%20Cartagena&amp;details=Integraci%C3%B3n%20de%20fin%20de%20a%C3%B1o%20Musique%20Producciones">Agregar al calendario</a></div>
+      <p>Hora de ingreso: <span class="secret" data-k="h" style="white-space:nowrap">0:00 x.x.</span></p>
+      <p class="lock">Se revela cuando confirmes tu asistencia.</p>
+      <div class="acts after"><a class="btn ghost" id="cal" target="_blank" rel="noopener" href="#">Agregar al calendario</a></div>
     </article>
     <article class="card">
       <p class="k">Dónde</p>
-      <h3>Casa Finca Villa Yeli</h3>
-      <p>Entre Pontezuela y Bayunca, zona norte de Cartagena de Indias, Bolívar.</p>
-      <div class="acts"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Casa%20Finca%20Villa%20Yeli%20Pontezuela%20Bayunca%20Cartagena">Ver en el mapa</a></div>
+      <h3 class="secret" data-k="l">Xxxx Xxxxx Xxxxx Xxxx</h3>
+      <p class="secret" data-k="z">Xxxxx Xxxxxxxxx x Xxxxxxx, xxxx xxxxx xx Xxxxxxxxx xx Xxxxxx, Xxxxxxx.</p>
+      <p class="lock">Se revela cuando confirmes tu asistencia.</p>
+      <div class="acts after"><a class="btn ghost" id="map" target="_blank" rel="noopener" href="#">Ver en el mapa</a></div>
     </article>
     <article class="card">
       <p class="k">Vestuario</p>
@@ -260,6 +269,7 @@ input[type=text],input[type=number]{font:16px Metropolis,sans-serif;min-height:4
         <a class="btn" id="yes" href="#" target="_blank" rel="noopener"><span class="tri"></span>Sí, ahí estaré</a>
         <a class="btn ghost" id="nope" href="#" target="_blank" rel="noopener">No podré ir</a>
       </div>
+      <p class="got" id="got"></p>
       <p class="msg" id="msg">Al tocar tu respuesta se abre WhatsApp con el mensaje listo. Solo tienes que enviarlo.</p>
     </div>
   </div>
@@ -269,7 +279,7 @@ input[type=text],input[type=number]{font:16px Metropolis,sans-serif;min-height:4
 footer{background:var(--dark);color:#CBC4BC;align-items:flex-end;padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-weight:600}
 footer .logo{width:150px;color:var(--lime)}
 </style>
-<footer><span class="logo" role="img" aria-label="musique."></span><span>Integración de fin de año 2026 · Casa Finca Villa Yeli</span></footer>
+<footer><span class="logo" role="img" aria-label="musique."></span><span>Integración de fin de año 2026</span></footer>
 
 <script>
 {
@@ -280,26 +290,52 @@ const $=id=>document.getElementById(id);
 let rp='';for(let i=0;i<9;i++){const y=728+i*8.5,x0=200+(i*53)%420,w=90+(i*37)%120;rp+=`<path d="M${x0} ${y} q${w/4} -5 ${w/2} 0 t${w/2} 0" stroke-width="${2+i*.25}"/><path d="M${x0+480} ${y+4} q${w/5} -4 ${w/2.5} 0 t${w/2.5} 0" stroke-width="${2+i*.25}"/>`}
 $('rip').innerHTML=rp;
 
-// música: pequeña pista tropical hecha con Web Audio
-let ac=null,master=null,timer=null,step=0,next=0,on=false;
+// música: pista tropical house original (Web Audio), 120 BPM en La menor
+let wanted=true,ac=null,master=null,lp=null,duck=null,rev=null,dly=null,timer=null,step=0,next=0,on=false,t0=0;
 const mtof=n=>440*2**((n-69)/12);
-const CH=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]];
-const SIX=60/104/4;
+const SIX=60/120/4;
+const CH=[[57,60,64,67],[53,57,60,64],[55,60,64,67],[55,59,62,67]];
+const BS=[45,41,48,43];
+const MEL=[[0,76],[3,74],[6,72],[8,69],[10,72],[12,74],[16,76],[19,79],[22,76],[24,74],[26,72],[28,69],[30,67]];
 let noise=null;
-function voice(type,f,t,dur,vol,cut){const o=ac.createOscillator(),gn=ac.createGain(),fl=ac.createBiquadFilter();o.type=type;o.frequency.setValueAtTime(f,t);fl.type='lowpass';fl.frequency.value=cut||3000;gn.gain.setValueAtTime(vol,t);gn.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(fl).connect(gn).connect(master);o.start(t);o.stop(t+dur+.02)}
-function play(s,t){const p=s%16,ch=CH[Math.floor(s/16)%4];
-  if(p%4===0){const o=ac.createOscillator(),gn=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(45,t+.14);gn.gain.setValueAtTime(.9,t);gn.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(gn).connect(master);o.start(t);o.stop(t+.32)}
-  if(p%4===2){const src=ac.createBufferSource(),hp=ac.createBiquadFilter(),gn=ac.createGain();src.buffer=noise;hp.type='highpass';hp.frequency.value=7000;gn.gain.setValueAtTime(.18,t);gn.gain.exponentialRampToValueAtTime(.0001,t+.06);src.connect(hp).connect(gn).connect(master);src.start(t);src.stop(t+.08)}
-  if([0,3,6,10,12].includes(p))ch.forEach(n=>voice('triangle',mtof(n+12),t,.32,.06,2600));
-  if([0,6,8,14].includes(p))voice('sine',mtof(ch[0]-24),t,.35,.35,600);
+function build(){
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  const comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;comp.connect(ac.destination);
+  master=ac.createGain();master.gain.value=.7;lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=18000;master.connect(lp).connect(comp);
+  duck=ac.createGain();duck.connect(master);
+  rev=ac.createConvolver();const L=ac.sampleRate*2.2,ir=ac.createBuffer(2,L,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*(1-i/L)**3}rev.buffer=ir;const rg=ac.createGain();rg.gain.value=.32;rev.connect(rg).connect(master);
+  dly=ac.createDelay(1);dly.delayTime.value=SIX*3;const fb=ac.createGain();fb.gain.value=.33;const dg=ac.createGain();dg.gain.value=.28;dly.connect(fb).connect(dly);dly.connect(dg).connect(master);
+  noise=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
 }
-function tick(){while(next<ac.currentTime+.12){play(step,next);next+=SIX;step++}}
-function startMusic(){try{
-  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.55;master.connect(ac.destination);noise=ac.createBuffer(1,ac.sampleRate*.1,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
-  ac.resume();next=ac.currentTime+.05;clearInterval(timer);timer=setInterval(tick,25);on=true;ui()}catch(e){on=false;ui()}}
-function stopMusic(){clearInterval(timer);if(ac)ac.suspend();on=false;ui()}
-function ui(){$('snd').classList.toggle('playing',on);$('snd').setAttribute('aria-pressed',on);$('sndTxt').textContent=on?'Sonando':'Música apagada'}
-$('snd').addEventListener('click',()=>on?stopMusic():startMusic());
+function env(g,t,a,v,d){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
+function nz(t,f,type,v,d,q){const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise;fl.type=type;fl.frequency.value=f;fl.Q.value=q||1;env(g,t,.002,v,d);s.connect(fl).connect(g).connect(master);s.start(t,Math.random()*.3);s.stop(t+d+.05)}
+function kick(t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(48,t+.12);env(g,t,.003,1,.32);o.connect(g).connect(master);o.start(t);o.stop(t+.4);
+  duck.gain.cancelScheduledValues(t);duck.gain.setValueAtTime(.25,t);duck.gain.linearRampToValueAtTime(1,t+.22)}
+function clap(t){[0,.012,.024].forEach(o=>nz(t+o,1500,'bandpass',.5,.09,1.2));nz(t,1500,'bandpass',.12,.25)}
+function pluck(n,t,v,send){const g=ac.createGain(),fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.setValueAtTime(3200,t);fl.frequency.exponentialRampToValueAtTime(700,t+.25);env(g,t,.004,v,.28);
+  [-7,7].forEach(dt=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=mtof(n);o.detune.value=dt;o.connect(fl);o.start(t);o.stop(t+.35)});fl.connect(g).connect(duck);if(send){g.connect(rev)}}
+function marimba(n,t,v){const g=ac.createGain();env(g,t,.003,v,.45);[1,4].forEach((m,i)=>{const o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.value=mtof(n)*m;og.gain.value=i?.18:1;o.connect(og).connect(g);o.start(t);o.stop(t+.5)});g.connect(master);g.connect(dly);g.connect(rev)}
+function bass(n,t,d){const o=ac.createOscillator(),o2=ac.createOscillator(),fl=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o2.type='sine';o.frequency.value=o2.frequency.value=mtof(n-12);fl.type='lowpass';fl.frequency.value=420;env(g,t,.005,.42,d);o.connect(fl);o2.connect(fl);fl.connect(g).connect(duck);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05)}
+function play(s,t){const bar=Math.floor(s/16),p=s%16,sec=bar%16,c=bar%4,intro=bar<4,brk=sec>=12&&sec<14;
+  if(!brk&&p%4===0)kick(t);
+  if(!intro&&!brk&&(p===4||p===12))clap(t);
+  nz(t,9000,'highpass',[.09,.04,.14,.05][p%4],.04);
+  if(!intro&&p%4===2)nz(t,7000,'highpass',.16,.18);
+  if([0,3,6,10,12].includes(p))CH[c].forEach(n=>pluck(n,t,brk?.05:.07,true));
+  if(!intro&&!brk&&[0,3,6,8,11,14].includes(p))bass(BS[c]+(p===8?12:0),t,SIX*(p===0||p===8?2.6:1.6));
+  if(!intro&&sec>=4&&sec<12){const m=(bar%2)*16+p;MEL.forEach(([st,n])=>{if(st===m)marimba(n,t,.22)})}
+  if(brk&&p===0&&sec===13){lp.frequency.setValueAtTime(600,t);lp.frequency.exponentialRampToValueAtTime(18000,t+SIX*16)}
+}
+function tick(){while(next<ac.currentTime+.15){play(step,next);next+=SIX;step++}}
+function begin(){if(timer)return;next=ac.currentTime+.06;step=0;lp.frequency.setValueAtTime(500,next);lp.frequency.exponentialRampToValueAtTime(18000,next+SIX*64);timer=setInterval(tick,25)}
+function startMusic(){try{if(!ac)build();const p=ac.resume();const go=()=>{if(ac.state==='running'){begin();on=true;ui()}else{on=false;ui(true)}};p&&p.then?p.then(go,go):go();setTimeout(()=>{if(ac.state!=='running'&&!on)ui(true)},700)}catch(e){on=false;ui()}}
+function stopMusic(){wanted=false;clearInterval(timer);timer=null;if(ac)ac.suspend();on=false;ui()}
+function ui(blocked){const b=$('snd');b.classList.toggle('playing',on);b.classList.toggle('ask',!!blocked);b.setAttribute('aria-pressed',on);$('sndTxt').textContent=on?'Sonando':blocked?'Toca para escuchar':'Música apagada'}
+$('snd').addEventListener('click',e=>{e.stopPropagation();on?stopMusic():startMusic()});
+// sonar al abrir: se intenta al cargar; si el navegador lo bloquea, arranca con el primer toque en cualquier parte
+function unlock(){if(wanted&&!on)startMusic();['pointerdown','keydown','touchstart'].forEach(ev=>document.removeEventListener(ev,unlock,true))}
+['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,unlock,true));
+startMusic();
 
 // abrir invitación
 const stage=$('stage');
@@ -307,7 +343,7 @@ function openCard(){if(stage.classList.contains('open')){$('detalles').scrollInt
   stage.classList.add('open');document.body.classList.remove('sealed');document.querySelectorAll('.band,footer').forEach(el=>el.classList.add('reveal'));$('goTxt').textContent='Ver los detalles';$('hint').textContent='Pase rasgado: te esperamos en la finca';startMusic()}
 $('deck').addEventListener('click',openCard);$('deck').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard()}});$('go').addEventListener('click',openCard);
 
-// cuenta regresiva (1:00 p.m. hora Colombia = 18:00 UTC)
+// cuenta regresiva (hora Colombia = 18:00 UTC)
 const T=Date.UTC(2026,11,28,18,0,0),END=Date.UTC(2026,11,29,5,0,0);
 const pad=n=>String(n).padStart(2,'0');
 function count(){const now=Date.now(),d=T-now;
@@ -327,7 +363,11 @@ const who=name?`Hola, soy ${name}`:'Hola';
 const base='https://wa.me/'+CONFIRM_TO+'?text=';
 $('yes').href=base+encodeURIComponent(`${who}. Confirmo mi asistencia a ${ev}.`);
 $('nope').href=base+encodeURIComponent(`${who}. Gracias por la invitación a ${ev}; esta vez no podré asistir.`);
-function done(si){$('rv').classList.add('done');$('rq').textContent=si?'¡Nos vemos en la finca!':'Te vamos a extrañar';$('msg').textContent=si?'Envía el mensaje que se abrió en WhatsApp para dejar lista tu confirmación.':'Envía el mensaje que se abrió en WhatsApp para avisarnos.';try{localStorage.setItem('rsvp-'+(id||'x'),si?'si':'no')}catch(_){}}
+const SEC={"h": "MTowMCBwLm0u", "l": "Q2FzYSBGaW5jYSBWaWxsYSBZZWxp", "z": "RW50cmUgUG9udGV6dWVsYSB5IEJheXVuY2EsIHpvbmEgbm9ydGUgZGUgQ2FydGFnZW5hIGRlIEluZGlhcywgQm9sw612YXIu", "c": "aHR0cHM6Ly9jYWxlbmRhci5nb29nbGUuY29tL2NhbGVuZGFyL3JlbmRlcj9hY3Rpb249VEVNUExBVEUmdGV4dD1JbnRlZ3JhY2klQzMlQjNuJTIwZGUlMjBmaW4lMjBkZSUyMGElQzMlQjFvJTIwJUMyJUI3JTIwTXVzaXF1ZSUyMFByb2R1Y2Npb25lcyZkYXRlcz0yMDI2MTIyOFQxODAwMDBaLzIwMjYxMjI5VDA1MDAwMFombG9jYXRpb249Q2FzYSUyMEZpbmNhJTIwVmlsbGElMjBZZWxpJTJDJTIwZW50cmUlMjBQb250ZXp1ZWxhJTIweSUyMEJheXVuY2ElMkMlMjBDYXJ0YWdlbmEmZGV0YWlscz1JbnRlZ3JhY2klQzMlQjNuJTIwZGUlMjBmaW4lMjBkZSUyMGElQzMlQjFvJTIwTXVzaXF1ZSUyMFByb2R1Y2Npb25lcw==", "m": "aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9tYXBzL3NlYXJjaC8/YXBpPTEmcXVlcnk9Q2FzYSUyMEZpbmNhJTIwVmlsbGElMjBZZWxpJTIwUG9udGV6dWVsYSUyMEJheXVuY2ElMjBDYXJ0YWdlbmE="};
+const dec=x=>new TextDecoder().decode(Uint8Array.from(atob(x),c=>c.charCodeAt(0)));
+function reveal(){document.querySelectorAll('.secret').forEach(e=>{e.textContent=dec(SEC[e.dataset.k])});$('cal').href=dec(SEC.c);$('map').href=dec(SEC.m);$('got').textContent='Ingreso: '+dec(SEC.h)+' · '+dec(SEC.l);document.body.classList.add('revealed')}
+function done(si){if(si)reveal();$('rv').classList.add('done');$('rq').textContent=si?'¡Nos vemos en la finca!':'Te vamos a extrañar';$('msg').textContent=si?'Ya puedes ver la hora de ingreso y el lugar. Envía el mensaje que se abrió en WhatsApp para dejar lista tu confirmación.':'Envía el mensaje que se abrió en WhatsApp para avisarnos.';try{localStorage.setItem('rsvp-'+(id||'x'),si?'si':'no')}catch(_){}}
+try{if(localStorage.getItem('rsvp-'+(id||'x'))==='si')done(true)}catch(_){}
 $('yes').addEventListener('click',()=>done(true));$('nope').addEventListener('click',()=>done(false));
 }
 </script>
